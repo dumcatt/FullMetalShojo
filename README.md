@@ -1,7 +1,7 @@
 # FullMetalShojo — Groove Coaster (Taito Type X Zero) Native XP Setup Kit
 
 > [!CAUTION]
-> The majority of the RE and codeing work in this project was done by an LLM. Eveything has been tested working on a real TTX0.
+> The majority of the RE and coding work in this project was done by an LLM. Eveything has been tested working on a real TTX0.
 > I'm not responsible for any data loss or damage done to your hardware.
 
 Everything needed to set up a **Taito Type X Zero Groove Coaster** (build **4.71** code / **4.74** data) cabinet from scratch on a cloned drive using the original **Windows XP Embedded (XPe)** install — with **no GC-Loader** required:
