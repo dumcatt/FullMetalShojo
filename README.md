@@ -127,7 +127,7 @@ TTX0 Drives are locked with an ATA Password which is different for all drives an
 ### Step 0: Disable BIOS Security on the Cabinet
 
 1. Connect a **PS/2 keyboard** to the Type X Zero motherboard (USB keyboards are not recognized at the BIOS prompt).
-2. Enter BIOS setup on power-on and unlock it with password **`KAMIGO`**.
+2. Enter BIOS setup on power-on with `INSERT` and unlock it with password **`KAMIGO`**.
 3. Disable the BIOS **security / secure-boot** setting, then save and exit. This is required for cloned drives to boot.
 
 ### Step 1: Prepare the Cloned XPe Registry Hive (Offline on Workbench)

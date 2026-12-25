@@ -72,7 +72,7 @@ Common issues encountered on real Taito Type X Zero **Groove Coaster** XPe cabin
 - **Card reader offline in Test Mode:** If you used `-DirectGame` (launching `game.exe` directly), the dongle is never primed so the card reader stays offline (Error 302 is suppressed by `reader-tolerate`). Switch to `boot.exe --no-server` if you want the reader online offline.
 
 ### 14. Cloned drive won't boot / keyboard ignored in BIOS
-- **Keyboard:** The TTX0 BIOS requires a **PS/2 keyboard** — USB keyboards do not work during POST/BIOS entry.
+- **Keyboard:** The TTX0 BIOS requires a **PS/2 keyboard** — USB keyboards do not work and may stall during POST/BIOS entry.
 - **Password & setting:** Enter BIOS setup using password **`KAMIGO`**, disable the **security / secure-boot** setting, and save & exit. Without this, cloned drives will not boot.
 
 ### 15. Passive COM1 / JVS Bus Sniffing (Hardware Diagnostics)
