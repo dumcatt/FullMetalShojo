@@ -1,16 +1,16 @@
-# FullMetalShojo — Groove Coaster (Taito Type X Zero) Native XP Setup Kit
+# FullMetalShojo - Groove Coaster (Taito Type X Zero) Native XP Setup Kit
 
 > [!CAUTION]
 > The majority of the RE and coding work in this project was done by an LLM. Eveything has been tested working on a real TTX0.
 > I'm not responsible for any data loss or damage done to your hardware.
 
-Everything needed to set up a **Taito Type X Zero Groove Coaster** (build **4.71** code / **4.74** data) cabinet from scratch on a cloned drive using the original **Windows XP Embedded (XPe)** install — with **no GC-Loader** required:
+Everything needed to set up a **Taito Type X Zero Groove Coaster** (build **4.71** code / **4.74** data) cabinet from scratch on a cloned drive using the original **Windows XP Embedded (XPe)** install - with **no GC-Loader** required:
 
 - **Real dongle priming + NTP clock sync** (`boot.exe`, zero-CRT Win32 x86)
 - **Three deployment modes:**
-  1. **Local on-cabinet server** (`gc_server.exe`, zero-CRT Win32 x86 HTTP `:80` + Schannel HTTPS `:443`) — no external PC or .NET needed
-  2. **Remote LAN server** (e.g. `GC-local-server-rewrite` on another PC) — with automated MD5 Root CA import on boot
-  3. **No server (pure offline mode)** — songs, difficulties, EXTRA, avatars, and jackets unlocked locally
+  1. **Local on-cabinet server** (`gc_server.exe`, zero-CRT Win32 x86 HTTP `:80` + Schannel HTTPS `:443`) - no external PC or .NET needed
+  2. **Remote LAN server** (e.g. `GC-local-server-rewrite` on another PC) - with automated MD5 Root CA import on boot
+  3. **No server (pure offline mode)** - songs, difficulties, EXTRA, avatars, and jackets unlocked locally
 - **Amusement IC (FeliCa / Aime / e-amuse / Banapassport) & NESiCA card support**
 - **Full song, region (OVERSEA), difficulty (including EXTRA), avatar, title, skin, SE, navigator, and jacket unlock**
 - **XP-compatible MD5 certificate generator, reproducible `game.exe` patcher, shortcut helper, PE/XP auditor, deploy script, and passive JVS sniffer**
@@ -69,7 +69,7 @@ On a Type X Zero Groove Coaster drive, all **4 primary MBR slots** are occupied:
 | 1 | `C:` (**EWF-protected**) | `D:` | Windows XPe, `C:\ZEROBoot.exe`, `C:\zero\*`, `hosts`, Startup shortcut |
 | 2 | `D:` (persistent NTFS) | `E:` | `D:\system`, `D:\gc-server\` (server, certs, cards, logs), `D:\gc-prime.log`, maint scripts |
 | 3 | `Z:` (persistent NTFS) | `F:` | Game directory `Z:\GC\` (`game.exe`, `boot.exe`, `data\`, genuine DLLs) |
-| 4 | *(hidden)* | *(hidden)* | **EWF metadata partition — DO NOT touch** |
+| 4 | *(hidden)* | *(hidden)* | **EWF metadata partition - DO NOT touch** |
 
 > **Warning:** Do **not** convert the MBR disk to a Dynamic Disk in Disk Management (it makes the drive unbootable on the cabinet) and do **not** modify Partition 4. Store `gc-server` on the persistent `D:` partition (`E:` on workbench).
 
@@ -101,13 +101,13 @@ On a Type X Zero Groove Coaster drive, all **4 primary MBR slots** are occupied:
 - **Full raw backup image** of the original failing drive before changing anything (`ddrescue`, Clonezilla, etc.).
 - Working **real physical security dongle** connected on `COM1`.
 - **PS/2 keyboard** (required to enter the TTX0 BIOS; USB keyboards do not work at the BIOS prompt).
-- Cabinet **BIOS security / secure-boot set to OFF** (BIOS password: **`KAMIGO`**) — required to allow cloned drives to boot.
+- Cabinet **BIOS security / secure-boot set to OFF** (BIOS password: **`KAMIGO`**) - required to allow cloned drives to boot.
 - Card reader flashed with the official Taito AIC firmware (`K92X0249_AIC.bin`, reports `Ver1.11`, MD5 `c5ddd051bbe4ff270b8f98eadf768819`) if you want Amusement IC support (see https://gitea.tendokyu.moe/szy73/tt-reader-flasher).
 - Cloned drive attached to a Windows workbench PC (note the workbench letters assigned to cabinet `C:`, `D:`, `Z:`).
 
 ### Workbench Software
 - **Visual Studio 2022 or 2019** (Community or Build Tools) with **MSVC x86 C/C++ tools**.
-- **Python 3.10+** (all scripts use stdlib only — no `pip` packages required for building/patching/certs).
+- **Python 3.10+** (all scripts use stdlib only - no `pip` packages required for building/patching/certs).
 - **OpenSSL** (e.g. bundled with Git for Windows at `C:\Program Files\Git\usr\bin\openssl.exe`, or in `PATH`).
 - Administrator access on the workbench PC for overwriting ACL-protected files on cabinet `C:` and `game.exe`.
 
@@ -175,7 +175,7 @@ Expected imports (zero CRT, zero Vista+ APIs):
 - `dist\boot.exe`: `KERNEL32.dll`, `WS2_32.dll`, `ADVAPI32.dll`
 - `dist\gc_server.exe`: `KERNEL32.dll`, `WS2_32.dll`, `SECUR32.dll`, `CRYPT32.dll`, `ADVAPI32.dll`
 
-Optional dry-run checks on the workbench (safe — never touches `COM1`, system clock, or `game.exe`):
+Optional dry-run checks on the workbench (safe - never touches `COM1`, system clock, or `game.exe`):
 
 ```cmd
 dist\boot.exe --selftest --base-dir D:\
@@ -202,7 +202,7 @@ The patcher is **idempotent** and validates original bytes before editing, so yo
 
 ## Mode A: Local On-Cabinet Server *(Default)*
 
-No second PC needed — `boot.exe` primes the dongle, syncs time, starts `D:\gc-server\gc_server.exe`, and launches `game.exe`.
+No second PC needed - `boot.exe` primes the dongle, syncs time, starts `D:\gc-server\gc_server.exe`, and launches `game.exe`.
 
 1. **Generate XP-compatible MD5 certificates:**
    ```cmd
@@ -246,7 +246,7 @@ Use this if you want to host a full-featured NESYS server (web UI, SQLite/Postgr
    What this does:
    - Writes `hosts` mapping all 6 NESYS domains to `192.168.1.100` (see [config/hosts.remote.example](config/hosts.remote.example)).
    - Deploys `Z:\GC\boot.exe`, `D:\gc-server\gc_server.exe`, and `D:\gc-server\certs\root.{cer,pfx}`.
-   - Creates the Startup shortcut as `Z:\GC\boot.exe --remote-certs`, which runs `gc_server.exe --install-certs-only` at every boot (imports `root.pfx` into `LocalMachine\Root` and sets `DisableLocalServer = 1` without listening on ports 80/443 — survives EWF resets automatically).
+   - Creates the Startup shortcut as `Z:\GC\boot.exe --remote-certs`, which runs `gc_server.exe --install-certs-only` at every boot (imports `root.pfx` into `LocalMachine\Root` and sets `DisableLocalServer = 1` without listening on ports 80/443 - survives EWF resets automatically).
 
    *(Alternative: if you prefer not to run `--remote-certs` on every boot, import `root.cer` once into `LocalMachine\Root` via `certmgr.msc` during the Step 7 EWF maintenance boot and set the Startup shortcut args to `--no-server`.)*
 
@@ -260,14 +260,14 @@ Use this if you want zero network/NESYS server dependency at all. All songs, dif
 
 Choose one of two launch styles:
 
-- **Option C1 — Keep `boot.exe --no-server` *(Recommended)*:**
+- **Option C1 - Keep `boot.exe --no-server` *(Recommended)*:**
   - Keeps real-dongle priming (so Test Mode's **card reader stays online**), keeps optional NTP clock sync, and skips `gc_server.exe`.
   ```powershell
   .\scripts\deploy_clone.ps1 -CabinetC D: -CabinetD E: -CabinetZ F: -Mode Offline -GameExe dist\game.exe.v5
   ```
-  *(You can also pass `dist\game.exe.v7` — it behaves identically offline while also being ready if you later add a server.)*
+  *(You can also pass `dist\game.exe.v7` - it behaves identically offline while also being ready if you later add a server.)*
 
-- **Option C2 — Direct `Z:\GC\game.exe` (`-DirectGame`):**
+- **Option C2 - Direct `Z:\GC\game.exe` (`-DirectGame`):**
   - Launches `Z:\GC\game.exe` directly with no `boot.exe`, no dongle priming, no `gc_server.exe`, and no NTP sync. The card reader stays offline (Error 302 is suppressed by `reader-tolerate`).
   ```powershell
   .\scripts\deploy_clone.ps1 -CabinetC D: -CabinetD E: -CabinetZ F: -Mode Offline -DirectGame -GameExe dist\game.exe.v5
@@ -286,7 +286,7 @@ Because `C:` is EWF-protected, XPe discards the `Administrator` profile on every
 1. Boot the clone in the cabinet.
 2. Run **`D:\gc-maint-1.cmd`** (runs `ewfmgr c: -disable`).
 3. Restart via **Start → Shut Down → Restart**.
-4. Run **`D:\gc-maint-2.cmd`** (opens `sndvol32` — unmute and set levels, test audio, press a key to run `ewfmgr c: -enable`).
+4. Run **`D:\gc-maint-2.cmd`** (opens `sndvol32` - unmute and set levels, test audio, press a key to run `ewfmgr c: -enable`).
 5. Restart via **Start → Shut Down → Restart**.
 
 ---
