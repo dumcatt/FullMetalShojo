@@ -1,0 +1,44 @@
+# Build outputs
+build/
+dist/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Generated certificates & keys (never commit private keys)
+certs/
+*.key
+*.pfx
+*.cer
+*.crt
+*.csr
+*.srl
+*.cnf
+
+# Local server card data & logs
+cards/
+nesys-log/
+*.log
+
+# Game binaries & backups
+*.bak
+*.gcbak
+*.gcbak2
+*.orig
+*.v[0-9]
+game.exe.*
+ZEROBoot.exe
+*.bin
+*.dat
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

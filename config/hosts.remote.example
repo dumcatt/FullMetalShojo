@@ -1,0 +1,11 @@
+# Remote LAN NESYS server hosts template
+# Replace 192.168.1.100 with the LAN IP address of the PC running your NESYS server
+# (e.g. GC-local-server-rewrite), then copy to C:\WINDOWS\system32\drivers\etc\hosts
+
+127.0.0.1       localhost
+192.168.1.100   nesys.taito.co.jp
+192.168.1.100   cert.nesys.jp
+192.168.1.100   cert3.nesys.jp
+192.168.1.100   data.nesys.jp
+192.168.1.100   fjm170920zero.nesica.net
+192.168.1.100   proxy.nesys.jp
